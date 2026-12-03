@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPROUT — Grow a Word</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="masthead">
+    <h1>🌱 SPROUT</h1>
+    <p class="tagline">Grow a word one dealt letter at a time.</p>
+  </header>
+
+  <section id="screen-howto" class="panel">
+    <h2>How to play</h2>
+    <p class="twist">The game deals you a letter. You choose <strong>which gap</strong> to plant it in so the word stays a real word — and the word grows, one letter at a time:</p>
+    <p class="example">AT → C<b>AT</b> → CA<b>R</b>T → C<b>H</b>ART → CHART<b>S</b></p>
+    <ul class="rules">
+      <li>Click a dashed gap, or move with ← → and press Enter, to plant the golden letter.</li>
+      <li>After each planting, <strong>Openings</strong> shows how many plantings could grow the word next. Keep openings alive to grow long — or steer into a dead end on purpose.</li>
+      <li>A dead end is a <strong>harvest</strong>, not a loss: when no letter fits anywhere, the word is ripe and you win a big bonus. OUT → POUT → SPOUT → SPROUT → SPROUTS is a perfect harvest.</li>
+      <li>Each turn has a countdown. Run out of time and you lose one of 3 hearts. A planting that is not a word costs 2 seconds.</li>
+      <li><strong>Prune</strong> (P) removes one letter when the rest stays a word. <strong>Hint</strong> (H, −10) lists letters that fit somewhere. <strong>Harvest now</strong> ends a round early for a smaller bonus.</li>
+      <li>Score: 10 × word length per planting, plus 2 per opening left, plus streak bonuses. Every harvest raises the level: longer seeds, shorter turns.</li>
+    </ul>
+    <button id="btn-start" class="primary" type="button">▶ Start growing</button>
+    <p class="controls-line">Controls: click a gap · ← → + Enter plant · P prune · H hint · N next seed · R restart · Esc pause</p>
+  </section>
+
+  <section id="screen-play" class="panel" hidden>
+    <div class="hud">
+      <div class="hud-item">Score <strong id="hud-score">0</strong></div>
+      <div class="hud-item">Best <strong id="hud-best">0</strong></div>
+      <div class="hud-item hearts" id="hud-hearts">♥♥♥</div>
+      <div class="hud-item">Level <strong id="hud-level">1</strong></div>
+      <div class="hud-item">Harvests <strong id="hud-harvests">0</strong></div>
+      <div class="hud-item openings" id="hud-openings">0 openings</div>
+      <div class="hud-item streak" id="hud-streak"></div>
+    </div>
+    <div class="timer" aria-label="Turn timer">
+      <div id="hud-timer-fill"></div>
+      <span id="hud-timer-text">24s</span>
+    </div>
+
+    <p class="dealt-line">Plant this letter: <span id="dealt-letter" class="dealt">C</span></p>
+    <div id="word-row" class="word-row" aria-label="Current word and planting gaps"></div>
+    <div id="ladder" class="ladder" aria-label="Words grown this round"></div>
+    <p id="message" class="message" role="status">Plant the golden letter in a gap.</p>
+
+    <div id="harvest-banner" class="harvest-banner" hidden>
+      <h3 id="harvest-title">🌾 Ripe!</h3>
+      <p id="harvest-detail"></p>
+      <button id="btn-next-seed" class="primary" type="button">🌱 Next seed (N)</button>
+    </div>
+    <div id="pause-banner" class="pause-banner" hidden>⏸ Paused — press Esc or Resume to keep growing.</div>
+
+    <div class="actions">
+      <button id="btn-prune" type="button">✂️ Prune (<span id="prune-count">2</span>)</button>
+      <button id="btn-hint" type="button">💡 Hint (−10)</button>
+      <button id="btn-harvest" type="button">🌾 Harvest now</button>
+      <button id="btn-pause" type="button">⏸ Pause</button>
+      <button id="btn-mute" type="button">🔊 Sound on</button>
+    </div>
+    <p class="controls-line">Click a dashed gap to plant · ← → + Enter · P prune · H hint · R restart · Esc pause</p>
+  </section>
+
+  <section id="screen-over" class="panel" hidden>
+    <h2>🍂 The garden rests</h2>
+    <p>Out of hearts — but look what you grew:</p>
+    <div id="over-stats" class="stats"></div>
+    <button id="btn-again" class="primary" type="button">🌱 Grow again (R)</button>
+  </section>
+
+  <footer class="footer">SPROUT · a word game about growing words · works offline, no downloads</footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
