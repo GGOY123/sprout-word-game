@@ -48,7 +48,7 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 ## Source layout
 
-- `game/src/words.js` — the game's whole vocabulary (2,300+ words) and seed words per level
+- `game/src/words.js` — the game's whole vocabulary (4,500+ words, each reachable from a seed by single-letter insertions) and seed words per level
 - `game/src/growth.js` — planting rules: valid insertions, openings count, dealing, harvest and prune checks
 - `game/src/state.js` — rounds, hearts, score, timer, prunes, streaks, levels
 - `game/src/render.js` — DOM rendering: tiles, gaps, ladder, meters, panels
