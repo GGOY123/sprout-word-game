@@ -51,7 +51,7 @@ function afterMove(report) {
     if (report.gained) floatScore(`+${report.gained}`);
     if (report.harvest) {
       playHarvest();
-      floatScore(`🌾 +${report.harvest.bonus}`);
+      floatScore(`Harvest +${report.harvest.bonus}`);
     }
     refresh('good');
   } else {
@@ -151,7 +151,7 @@ const handlers = {
     const harvest = harvestEarly(game);
     if (harvest) {
       playHarvest();
-      floatScore(`🌾 +${harvest.bonus}`);
+      floatScore(`Harvest +${harvest.bonus}`);
       saveBest();
     }
     refresh('good');

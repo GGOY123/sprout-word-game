@@ -133,8 +133,8 @@ export function renderHarvest(game) {
   }
   const { word, bonus, natural, ladder } = game.harvest;
   els['harvest-title'].textContent = natural
-    ? `🌾 Ripe! ${word} cannot grow`
-    : `🌾 Harvested ${word}`;
+    ? `Ripe! ${word} cannot grow`
+    : `Harvested ${word}`;
   els['harvest-detail'].textContent = natural
     ? `No letter fits anywhere — that is a win. Harvest bonus +${bonus}. Ladder: ${ladder.join(' → ')}. Level ${game.level} next.`
     : `Early harvest +${bonus}. Ladder: ${ladder.join(' → ')}. Level ${game.level} next.`;
@@ -165,11 +165,11 @@ export function renderGameOver(game, best) {
 
 export function renderPaused(paused) {
   els['pause-banner'].hidden = !paused;
-  els['btn-pause'].textContent = paused ? '▶ Resume' : '⏸ Pause';
+  els['btn-pause'].textContent = paused ? '▶ Resume' : 'Pause';
 }
 
 export function renderMute(muted) {
-  els['btn-mute'].textContent = muted ? '🔇 Sound off' : '🔊 Sound on';
+  els['btn-mute'].textContent = muted ? 'Sound: off' : 'Sound: on';
 }
 
 export function renderAll(game, best, selectedGap, pruneMode) {

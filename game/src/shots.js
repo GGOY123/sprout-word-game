@@ -38,7 +38,7 @@ export function stageShot(name, seed) {
     playChain(game, [['C', 0], ['R', 2]]);
     game.dealt = 'H';
     game.secondsLeft = 17;
-    game.message = '✓ CART +38 · 2 ways to grow — plant H for CHART?';
+    game.message = 'CART +38 · 3 ways to grow — plant H for CHART?';
     return { game, screen: 'play', selectedGap: 1 };
   }
 

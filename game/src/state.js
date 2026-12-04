@@ -73,7 +73,7 @@ export function plant(game, gap) {
   if (!nextWord) {
     game.streak = 0;
     game.secondsLeft = Math.max(1, game.secondsLeft - 2);
-    game.message = `✕ ${game.dealt} there does not make a word. −2s.`;
+    game.message = `× ${game.dealt} there does not make a word. -2s.`;
     return { ok: false, reason: 'not-a-word' };
   }
 
@@ -95,7 +95,7 @@ export function plant(game, gap) {
 
   game.dealt = dealLetter(nextWord, game.level, game.random);
   game.secondsLeft = turnSeconds(game.level);
-  game.message = `✓ ${nextWord} +${gained} · ${game.openings} way${game.openings === 1 ? '' : 's'} to grow`;
+  game.message = `${nextWord} +${gained} · ${game.openings} way${game.openings === 1 ? '' : 's'} to grow`;
   return { ok: true, gained, openings: game.openings };
 }
 
@@ -113,7 +113,7 @@ export function prune(game, index) {
   }
   const nextWord = pruneWord(game.word, index);
   if (!nextWord) {
-    game.message = '✕ That prune would not leave a word.';
+    game.message = '× That prune would not leave a word.';
     return { ok: false, reason: 'not-a-word' };
   }
   game.prunes -= 1;

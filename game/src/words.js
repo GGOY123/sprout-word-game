@@ -350,6 +350,308 @@ const CHAIN_WORDS = [
   'plush', 'plushes', 'plushest', 'plushier', 'plushiest', 'plushily', 'plushiness',
 ];
 
+// v2 additions: every word below is reachable from the v2 seeds by
+// single-letter insertions, so each one can actually surface in play.
+const V2_THREE_A_WORDS = [
+  'abs', 'ado', 'ads', 'adz', 'ait', 'alb', 'alf', 'alp', 'alt', 'arf', 'ass', 'awl',
+  'awn', 'baa', 'bal', 'bam', 'bap', 'bas', 'bel', 'ben', 'ber', 'bey', 'bez', 'bio',
+  'bis', 'bod', 'bok', 'bon', 'bop', 'bot', 'bur', 'cad', 'cet', 'cid', 'cis', 'cos',
+  'dae', 'dag', 'dak', 'dal', 'dan', 'dap', 'dar', 'dat', 'daw', 'deb', 'dee', 'def',
+  'deg', 'del', 'der', 'des', 'dev', 'dex', 'dey', 'dis', 'doh', 'dom', 'dop', 'dos',
+];
+
+const V2_THREE_B_WORDS = [
+  'ean', 'eau', 'eld', 'ell', 'eme', 'emo', 'ems', 'eng', 'ens', 'erg', 'ern', 'ets',
+  'fab', 'fae', 'fah', 'fas', 'fay', 'fet', 'fid', 'fop', 'gad', 'gam', 'gar', 'gen',
+  'gib', 'gid', 'gie', 'gif', 'gip', 'gis', 'git', 'gon', 'gor', 'hae', 'haj', 'hap',
+  'hep', 'het', 'hic', 'hie', 'hin', 'hoc', 'hod', 'hoh', 'hom', 'hoo', 'hor', 'hoy',
+  'ids', 'kai', 'kam', 'kas', 'kat', 'lar', 'lat', 'lav', 'lib', 'lin', 'lis', 'lol',
+];
+
+const V2_THREE_C_WORDS = [
+  'lor', 'lou', 'lox', 'mab', 'mac', 'mae', 'mag', 'mal', 'mam', 'mas', 'max', 'mem',
+  'mex', 'mis', 'mit', 'moc', 'mol', 'mos', 'mur', 'nad', 'nae', 'nar', 'nas', 'nat',
+  'ned', 'nee', 'nef', 'neo', 'nep', 'nes', 'noh', 'nol', 'noo', 'nop', 'nur', 'nus',
+  'ods', 'oho', 'ohs', 'oka', 'oks', 'oms', 'orf', 'ors', 'pah', 'pax', 'pec', 'pes',
+  'pis', 'pog', 'poh', 'soh', 'tao', 'tau', 'tet', 'tis', 'zen',
+];
+
+const V2_FOUR_A_WORDS = [
+  'abet', 'ager', 'aits', 'albs', 'alfs', 'ally', 'alps', 'alto', 'alts', 'ante', 'apse', 'arfs',
+  'aver', 'avow', 'awls', 'awns', 'axle', 'baas', 'bals', 'bams', 'baps', 'bate', 'bels', 'bene',
+  'bens', 'berg', 'berm', 'bers', 'beys', 'bigs', 'bims', 'bios', 'birs', 'bise', 'blob', 'boar',
+  'bods', 'boks', 'bonk', 'bons', 'bops', 'bots', 'bout', 'burl', 'burp', 'burs', 'cads', 'carl',
+  'cate', 'cids', 'cobs', 'coin', 'cold', 'comp', 'coms', 'cone', 'cope', 'core', 'corn', 'cost',
+];
+
+const V2_FOUR_B_WORDS = [
+  'cron', 'crop', 'crow', 'curb', 'curd', 'cure', 'curl', 'curt', 'daes', 'dags', 'daks', 'dale',
+  'dals', 'dame', 'damp', 'dane', 'daps', 'dare', 'dark', 'dart', 'dash', 'data', 'date', 'dato',
+  'dawn', 'daws', 'deaf', 'deal', 'dear', 'debs', 'debt', 'deed', 'deem', 'deep', 'deer', 'dees',
+  'deet', 'defs', 'deft', 'degs', 'dell', 'dels', 'dent', 'derm', 'desk', 'devs', 'dewy', 'deys',
+  'dice', 'dime', 'dine', 'dish', 'disk', 'dive', 'dock', 'dohs', 'dole', 'dome', 'doms', 'done',
+];
+
+const V2_FOUR_C_WORDS = [
+  'doom', 'dops', 'dose', 'dote', 'dove', 'down', 'drop', 'dump', 'dune', 'dust', 'eans', 'east',
+  'eaus', 'ells', 'emed', 'emes', 'emos', 'ergs', 'erns', 'even', 'eyer', 'face', 'fact', 'faes',
+  'fair', 'fake', 'fall', 'fame', 'fare', 'farm', 'faro', 'fash', 'fate', 'fawn', 'fays', 'fear',
+  'feed', 'feel', 'felt', 'fend', 'fern', 'fets', 'fids', 'find', 'fine', 'fire', 'fist', 'flax',
+  'flay', 'flip', 'flop', 'flow', 'fold', 'fops', 'forb', 'ford', 'fore', 'fork', 'form', 'fort',
+];
+
+const V2_FOUR_D_WORDS = [
+  'four', 'fowl', 'furl', 'fuse', 'gads', 'gage', 'game', 'gams', 'gape', 'gars', 'gate', 'gear',
+  'gens', 'germ', 'gibe', 'gibs', 'gied', 'gies', 'gifs', 'gift', 'gips', 'gise', 'gist', 'gits',
+  'glad', 'glob', 'glow', 'goat', 'gold', 'gone', 'gons', 'good', 'goon', 'gore', 'gory', 'gout',
+  'gown', 'grin', 'grip', 'gush', 'gust', 'haes', 'hair', 'hall', 'hand', 'haps', 'hare', 'hark',
+  'harm', 'harp', 'hart', 'hate', 'have', 'hear', 'heat', 'heel', 'heir', 'held', 'helm', 'help',
+];
+
+const V2_FOUR_E_WORDS = [
+  'herb', 'herd', 'here', 'hide', 'hies', 'hike', 'hins', 'hire', 'hive', 'hobo', 'hocs', 'hods',
+  'hold', 'hole', 'home', 'homs', 'hone', 'hong', 'honk', 'hood', 'hook', 'hoop', 'hoos', 'hope',
+  'horn', 'hors', 'hose', 'hour', 'howl', 'hued', 'huge', 'hump', 'hush', 'iron', 'jest', 'jump',
+  'just', 'kabs', 'kaes', 'kafs', 'kais', 'kams', 'kaps', 'kats', 'kaws', 'kays', 'king', 'kite',
+  'knit', 'knot', 'lame', 'lamp', 'land', 'lark', 'lars', 'lash', 'lass', 'late', 'lats', 'lave',
+];
+
+const V2_FOUR_F_WORDS = [
+  'lavs', 'lawn', 'leaf', 'lend', 'lent', 'libs', 'lice', 'lied', 'lier', 'life', 'lift', 'like',
+  'lime', 'limp', 'line', 'link', 'lins', 'lion', 'lisp', 'list', 'lite', 'live', 'loft', 'loin',
+  'lols', 'lone', 'long', 'look', 'loom', 'loop', 'lord', 'lore', 'lost', 'loud', 'lous', 'lout',
+  'lump', 'lush', 'lust', 'mabs', 'mace', 'macs', 'maes', 'mage', 'mags', 'maid', 'mail', 'make',
+  'male', 'mall', 'mals', 'mams', 'mane', 'mare', 'mark', 'mart', 'mash', 'mate', 'meal', 'melt',
+];
+
+const V2_FOUR_G_WORDS = [
+  'meme', 'mend', 'mewl', 'mibs', 'mics', 'migs', 'mild', 'mims', 'mina', 'mind', 'mine', 'mini',
+  'mink', 'mint', 'mire', 'mirs', 'mise', 'miss', 'mist', 'mite', 'mits', 'moat', 'mock', 'mocs',
+  'mode', 'mold', 'mole', 'mols', 'molt', 'mood', 'moon', 'moor', 'mope', 'more', 'moss', 'most',
+  'mote', 'moth', 'muls', 'muns', 'mure', 'murk', 'murs', 'muse', 'mush', 'musk', 'muss', 'must',
+  'nads', 'naes', 'name', 'nana', 'nape', 'nars', 'nats', 'nave', 'navs', 'naws', 'near', 'need',
+];
+
+const V2_FOUR_H_WORDS = [
+  'nees', 'nefs', 'neos', 'neps', 'nest', 'node', 'nohs', 'nols', 'nome', 'none', 'nook', 'noos',
+  'nops', 'nori', 'norm', 'note', 'nuls', 'nums', 'nurs', 'ohms', 'ohos', 'okas', 'orfs', 'oven',
+  'pact', 'page', 'paid', 'pail', 'pair', 'pale', 'park', 'pawn', 'peal', 'pear', 'pecs', 'peek',
+  'peel', 'pelt', 'pest', 'pick', 'pier', 'pike', 'pile', 'pill', 'pina', 'ping', 'pink', 'pint',
+  'pipe', 'plop', 'pogs', 'pohs', 'pole', 'poll', 'pome', 'pond', 'pool', 'poor', 'pore', 'pork',
+];
+
+const V2_FOUR_I_WORDS = [
+  'port', 'pose', 'post', 'pour', 'pray', 'prig', 'pulp', 'pump', 'pure', 'purr', 'push', 'raft',
+  'rage', 'raid', 'rain', 'ramp', 'rant', 'rare', 'rash', 'rate', 'read', 'reap', 'rear', 'reed',
+  'reel', 'rein', 'rent', 'rest', 'ride', 'rift', 'rind', 'ring', 'rite', 'roar', 'rode', 'role',
+  'rome', 'rope', 'rose', 'rote', 'rout', 'rude', 'ruin', 'rule', 'rump', 'rune', 'ruse', 'rush',
+  'rust', 'sage', 'sail', 'sale', 'same', 'sand', 'sash', 'sawn', 'scam', 'scar', 'seal', 'seam',
+];
+
+const V2_FOUR_J_WORDS = [
+  'sear', 'seat', 'seed', 'seek', 'seel', 'seem', 'seen', 'seep', 'seer', 'self', 'send', 'sham',
+  'shed', 'ship', 'shop', 'shot', 'sick', 'side', 'sift', 'sigh', 'silk', 'sine', 'sing', 'sink',
+  'site', 'size', 'skim', 'skin', 'skip', 'slam', 'slay', 'slim', 'slip', 'slop', 'slot', 'slow',
+  'snow', 'soak', 'soar', 'soft', 'sohs', 'soil', 'sold', 'sole', 'song', 'soon', 'sore', 'sort',
+  'soul', 'sour', 'spam', 'span', 'spay', 'spin', 'spit', 'spot', 'stem', 'stop', 'suit', 'sure',
+];
+
+const V2_FOUR_K_WORDS = [
+  'surf', 'swim', 'tact', 'tail', 'tale', 'tall', 'tame', 'tets', 'tils', 'toer', 'torc', 'vars',
+  'vids', 'weds', 'weed', 'ween', 'weld', 'welt', 'wens', 'went', 'wept', 'west', 'wets', 'wham',
+  'whim', 'whip', 'wigs', 'wind', 'wine', 'wing', 'wink', 'wins', 'wire', 'wise', 'wish', 'wisp',
+  'with', 'woke', 'woks', 'wold', 'word', 'wore', 'work', 'worm', 'worn', 'wows', 'yean', 'yell',
+  'yelp', 'yens', 'yids', 'yods', 'yoke', 'yolk', 'your', 'yowl', 'zone',
+];
+
+const V2_FIVE_A_WORDS = [
+  'abate', 'abets', 'abide', 'abode', 'about', 'acids', 'acorn', 'acres', 'agate', 'agers', 'aides', 'allay',
+  'alley', 'alloy', 'aloft', 'alone', 'along', 'aloud', 'altos', 'amble', 'amend', 'amuse', 'anger', 'anode',
+  'anted', 'antes', 'apart', 'apses', 'arena', 'aside', 'atoms', 'atone', 'auger', 'aunts', 'avers', 'avert',
+  'avoid', 'avows', 'await', 'award', 'aware', 'axles', 'bails', 'baits', 'balls', 'bands', 'bared', 'barks',
+  'based', 'bases', 'basil', 'bated', 'bates', 'beams', 'beard', 'bears', 'beast', 'beefs', 'beeps', 'beers',
+];
+
+const V2_FIVE_B_WORDS = [
+  'beets', 'belle', 'bells', 'belts', 'bends', 'benes', 'bergs', 'berms', 'bided', 'bides', 'bised', 'bises',
+  'bited', 'biter', 'bites', 'blare', 'blimp', 'blobs', 'blots', 'blown', 'blows', 'bluer', 'blurb', 'blurt',
+  'boars', 'boats', 'bolts', 'bonds', 'bones', 'books', 'boots', 'borer', 'bores', 'bound', 'bouts', 'bowls',
+  'brawl', 'brims', 'bumps', 'bunks', 'bunts', 'burls', 'burns', 'burps', 'busts', 'caged', 'cages', 'calls',
+  'camps', 'canes', 'canto', 'caped', 'capes', 'cards', 'carer', 'carls', 'carol', 'carps', 'carte', 'caste',
+];
+
+const V2_FIVE_C_WORDS = [
+  'casts', 'cated', 'cater', 'cates', 'cents', 'chats', 'chins', 'chips', 'chops', 'clams', 'clans', 'clays',
+  'clips', 'clots', 'coati', 'codes', 'coins', 'colts', 'comas', 'combs', 'comes', 'comps', 'cones', 'coped',
+  'copes', 'corer', 'costa', 'costs', 'could', 'court', 'craft', 'cramp', 'crate', 'crest', 'crons', 'crops',
+  'crowd', 'crown', 'crows', 'crude', 'cruse', 'crush', 'crust', 'curbs', 'curds', 'cured', 'cures', 'curls',
+  'curse', 'daled', 'dales', 'damed', 'dames', 'damps', 'daned', 'danes', 'dared', 'dares', 'darts', 'dated',
+];
+
+const V2_FIVE_D_WORDS = [
+  'dates', 'datos', 'daunt', 'dawns', 'deals', 'debit', 'debts', 'deeds', 'deems', 'deeps', 'deers', 'deets',
+  'dells', 'dense', 'dents', 'derms', 'desks', 'diced', 'dimes', 'dined', 'dines', 'disks', 'dived', 'diver',
+  'dives', 'docks', 'domed', 'domes', 'doses', 'doted', 'dotes', 'doves', 'downs', 'draft', 'drain', 'drawn',
+  'drift', 'drips', 'drive', 'drone', 'droop', 'drops', 'drown', 'dumps', 'dunce', 'dunes', 'dusts', 'evens',
+  'eyers', 'fable', 'faced', 'faces', 'facts', 'fairs', 'faked', 'faker', 'fakes', 'falls', 'fared', 'fares',
+];
+
+const V2_FIVE_E_WORDS = [
+  'farms', 'faros', 'fated', 'fates', 'fawns', 'fears', 'feast', 'feeds', 'feels', 'fends', 'ferns', 'fiend',
+  'finds', 'fined', 'finer', 'fines', 'fires', 'fists', 'flair', 'flake', 'flare', 'flash', 'flays', 'flips',
+  'flops', 'flour', 'flown', 'flows', 'flush', 'folds', 'forbs', 'fords', 'forks', 'forms', 'forth', 'forts',
+  'fowls', 'frame', 'funds', 'furls', 'fused', 'fuses', 'gable', 'gaged', 'gages', 'gamed', 'gamer', 'games',
+  'gaped', 'gapes', 'gated', 'gates', 'gaunt', 'gears', 'germs', 'gibed', 'gibes', 'gifts', 'gised', 'gises',
+];
+
+const V2_FIVE_F_WORDS = [
+  'glass', 'globs', 'gloom', 'glows', 'goats', 'goods', 'goody', 'goons', 'gored', 'gorer', 'gorge', 'gouts',
+  'gowns', 'graft', 'grain', 'grant', 'grate', 'greed', 'grind', 'grins', 'grips', 'groin', 'growl', 'guest',
+  'gusts', 'hairs', 'halls', 'hands', 'hares', 'harks', 'harms', 'harps', 'harts', 'hated', 'hater', 'hates',
+  'haunt', 'heard', 'heart', 'heats', 'heave', 'heels', 'heirs', 'helms', 'helps', 'herds', 'hides', 'hikes',
+  'hires', 'hived', 'hives', 'hobos', 'holds', 'holes', 'homes', 'honed', 'hones', 'hongs', 'honks', 'hoods',
+];
+
+const V2_FIVE_G_WORDS = [
+  'hooks', 'hoops', 'hopes', 'horns', 'horse', 'hoses', 'hours', 'howls', 'huger', 'huges', 'humps', 'hunts',
+  'image', 'irate', 'jests', 'jumps', 'kings', 'kites', 'knave', 'knits', 'knots', 'lamer', 'lames', 'lamps',
+  'lands', 'larch', 'larks', 'later', 'lates', 'laved', 'laves', 'lawns', 'leafs', 'least', 'leave', 'lends',
+  'liers', 'lifts', 'likes', 'limes', 'limps', 'lined', 'liner', 'lines', 'links', 'lions', 'lisps', 'lists',
+  'liter', 'liver', 'lives', 'lofts', 'loins', 'looks', 'looms', 'loops', 'loose', 'lords', 'louse', 'louts',
+];
+
+const V2_FIVE_H_WORDS = [
+  'lumps', 'lusts', 'maces', 'mages', 'maids', 'mails', 'maker', 'makes', 'malls', 'march', 'mares', 'marks',
+  'marts', 'mated', 'mates', 'meals', 'melts', 'memes', 'mends', 'mewls', 'midas', 'miled', 'miles', 'milks',
+  'mills', 'mimes', 'minas', 'minds', 'mined', 'miner', 'mines', 'minis', 'minks', 'mints', 'mired', 'mires',
+  'mised', 'mises', 'mists', 'mites', 'moats', 'mocks', 'modes', 'moist', 'molds', 'moles', 'molts', 'month',
+  'moods', 'moons', 'moors', 'moose', 'moped', 'mopes', 'motes', 'moths', 'mould', 'mouse', 'mouth', 'mules',
+];
+
+const V2_FIVE_I_WORDS = [
+  'mulls', 'mured', 'mures', 'mused', 'muses', 'musks', 'musty', 'mutes', 'mutts', 'named', 'names', 'nanas',
+  'naped', 'napes', 'naves', 'needs', 'nests', 'noded', 'nodes', 'nomes', 'nonet', 'nooks', 'noris', 'notes',
+  'numbs', 'nurse', 'opine', 'orate', 'ovens', 'pacts', 'paged', 'pages', 'pails', 'pairs', 'paler', 'pales',
+  'panto', 'panty', 'parch', 'parks', 'party', 'pawns', 'peals', 'pears', 'peeks', 'peels', 'pelts', 'pests',
+  'petal', 'phone', 'picks', 'piers', 'pikes', 'piles', 'pills', 'pinas', 'pined', 'piner', 'pings', 'pinks',
+];
+
+const V2_FIVE_J_WORDS = [
+  'pinky', 'pinta', 'pints', 'piped', 'piper', 'pipes', 'plaid', 'plate', 'plops', 'point', 'poise', 'poles',
+  'polls', 'pomes', 'ponds', 'pools', 'pores', 'ports', 'poser', 'poses', 'posts', 'pound', 'pours', 'prays',
+  'pride', 'prigs', 'print', 'prose', 'prude', 'prune', 'pulls', 'pumps', 'punks', 'punts', 'purer', 'pures',
+  'purge', 'purrs', 'purse', 'rafts', 'raged', 'rages', 'raids', 'rains', 'ramps', 'rants', 'rarer', 'rares',
+  'rated', 'rates', 'reads', 'reaps', 'rears', 'reeds', 'reedy', 'reels', 'reins', 'rents', 'rider', 'rides',
+];
+
+const V2_FIVE_K_WORDS = [
+  'ridge', 'rifts', 'rinds', 'rings', 'rites', 'roars', 'roles', 'romes', 'rooms', 'roped', 'roper', 'ropes',
+  'roses', 'rouse', 'route', 'routs', 'ruder', 'rudes', 'ruins', 'ruled', 'ruler', 'rules', 'rumps', 'runes',
+  'runts', 'rused', 'ruses', 'rusts', 'sages', 'sails', 'sales', 'sands', 'saver', 'scale', 'scams', 'scant',
+  'scape', 'scarf', 'scarp', 'scars', 'scent', 'scold', 'scope', 'scorn', 'scour', 'scurf', 'seals', 'seams',
+  'sears', 'seats', 'seeds', 'seeks', 'seems', 'seeps', 'seers', 'sends', 'seven', 'shale', 'shame', 'shams',
+];
+
+const V2_FIVE_L_WORDS = [
+  'share', 'sharp', 'shave', 'sheds', 'sheep', 'shelf', 'shied', 'shift', 'shine', 'ships', 'shook', 'shops',
+  'shorn', 'short', 'shots', 'shout', 'shuns', 'sided', 'sides', 'sifts', 'sighs', 'sight', 'silks', 'since',
+  'sines', 'singe', 'sings', 'sinks', 'sited', 'sites', 'sized', 'sizes', 'skims', 'skins', 'skips', 'slams',
+  'slash', 'slate', 'slave', 'slays', 'sleek', 'slice', 'slide', 'sling', 'slips', 'slope', 'slops', 'sloth',
+  'slots', 'slump', 'small', 'smart', 'smash', 'smear', 'smote', 'snail', 'snide', 'snort', 'snows', 'soaks',
+];
+
+const V2_FIVE_M_WORDS = [
+  'soars', 'soils', 'sorer', 'sores', 'sorts', 'souls', 'spans', 'spark', 'spawn', 'spays', 'spear', 'speed',
+  'spend', 'spike', 'spill', 'spins', 'spiny', 'spite', 'split', 'spoil', 'spool', 'spoon', 'spore', 'sport',
+  'spots', 'sprig', 'stage', 'stair', 'stale', 'stall', 'stand', 'stark', 'start', 'steal', 'steam', 'steed',
+  'steel', 'steep', 'stems', 'stern', 'stick', 'still', 'stilt', 'sting', 'stoop', 'stops', 'store', 'stork',
+  'stout', 'strip', 'stump', 'stuns', 'sucks', 'suits', 'sulks', 'surer', 'sures', 'surfs', 'surge', 'swarm',
+];
+
+const V2_FIVE_N_WORDS = [
+  'sways', 'sweat', 'sweep', 'swept', 'swift', 'swims', 'swine', 'swing', 'sword', 'tails', 'tamer', 'taped',
+  'taper', 'tapes', 'tarns', 'tarts', 'taunt', 'teams', 'tears', 'tease', 'tends', 'tents', 'terms', 'their',
+  'there', 'thick', 'think', 'thorn', 'those', 'threw', 'throw', 'thump', 'ticks', 'tided', 'tides', 'tiers',
+  'tiles', 'tilts', 'times', 'tines', 'tires', 'toers', 'toils', 'tombs', 'tomes', 'toner', 'tones', 'tongs',
+  'torcs', 'toris', 'tours', 'tower', 'towns', 'train', 'tramp', 'trams', 'trash', 'trees', 'trend', 'trick',
+];
+
+const V2_FIVE_O_WORDS = [
+  'trims', 'tripe', 'trips', 'troop', 'trout', 'truer', 'trues', 'trump', 'trust', 'tunes', 'turfs', 'turns',
+  'twigs', 'twine', 'twins', 'twist', 'unite', 'units', 'urate', 'usage', 'vaunt', 'veils', 'veins', 'verse',
+  'vined', 'vines', 'waged', 'waits', 'warty', 'waver', 'weeds', 'weedy', 'weens', 'welds', 'welts', 'whale',
+  'wheel', 'whelp', 'where', 'whims', 'whine', 'whips', 'wield', 'wince', 'winds', 'wined', 'wines', 'wings',
+  'winks', 'wires', 'wiser', 'wises', 'wisps', 'witch', 'works', 'world', 'worms', 'worse', 'would', 'woven',
+];
+
+const V2_FIVE_P_WORDS = [
+  'write', 'wrote', 'yeahs', 'yeans', 'yeast', 'yells', 'yelps', 'yokes', 'yolks', 'yowls', 'zones',
+];
+
+const V2_SIX_A_WORDS = [
+  'abated', 'abates', 'abides', 'acorns', 'agates', 'allays', 'alleys', 'alloys', 'ambler', 'ambles', 'amends', 'amused',
+  'amuses', 'angers', 'angler', 'anodes', 'arenas', 'arouse', 'ashore', 'atones', 'augers', 'averts', 'avoids', 'awaits',
+  'awards', 'beards', 'beasts', 'belles', 'biters', 'blames', 'blared', 'blares', 'blends', 'blimps', 'blinks', 'blooms',
+  'blouse', 'blurbs', 'blurts', 'boasts', 'borers', 'bounds', 'braids', 'brains', 'brands', 'brawls', 'breeds', 'brides',
+  'brooks', 'brooms', 'broths', 'bursts', 'cables', 'cantos', 'career', 'carers', 'caress', 'carols', 'carted', 'cartel',
+];
+
+const V2_SIX_B_WORDS = [
+  'carter', 'cartes', 'carved', 'carver', 'carves', 'castes', 'caters', 'chants', 'charms', 'chided', 'chides', 'chored',
+  'chores', 'claims', 'clamps', 'clones', 'cloths', 'clouts', 'clumps', 'coatis', 'comers', 'corers', 'costar', 'costas',
+  'course', 'courts', 'crafts', 'cramps', 'crates', 'create', 'crests', 'crowds', 'crowns', 'cruder', 'crudes', 'cruise',
+  'crusts', 'curate', 'curses', 'dancer', 'daunts', 'debits', 'denser', 'divers', 'drafts', 'drains', 'drifts', 'driver',
+  'drives', 'drones', 'droops', 'drowns', 'fables', 'fakers', 'feasts', 'fiends', 'finest', 'flaked', 'flakes', 'flames',
+];
+
+const V2_SIX_C_WORDS = [
+  'flared', 'flares', 'framer', 'frames', 'friend', 'gables', 'gamers', 'glassy', 'gorers', 'gorged', 'gorges', 'grafts',
+  'grains', 'grants', 'grates', 'grinds', 'grouse', 'growls', 'grunts', 'guests', 'haters', 'haunts', 'hearth', 'hearts',
+  'hearty', 'heaved', 'heaves', 'horses', 'housed', 'hugest', 'imaged', 'images', 'knaves', 'lamest', 'latest', 'leaved',
+  'leaves', 'liners', 'liters', 'livers', 'loused', 'louses', 'makers', 'maples', 'miners', 'months', 'moulds', 'moused',
+  'mouths', 'nonets', 'nurses', 'opined', 'opines', 'orated', 'orates', 'palest', 'pantos', 'petals', 'phones', 'piners',
+];
+
+const V2_SIX_D_WORDS = [
+  'pintas', 'pipers', 'pirate', 'planed', 'planer', 'plated', 'plates', 'points', 'poised', 'posers', 'pounds', 'prided',
+  'prides', 'prints', 'pruned', 'pruner', 'prunes', 'purest', 'purges', 'purses', 'ramble', 'rarest', 'riders', 'ridges',
+  'ropers', 'roused', 'rouses', 'routed', 'router', 'routes', 'rudest', 'rulers', 'rushes', 'savers', 'scales', 'scants',
+  'scanty', 'scapes', 'scarfs', 'scarps', 'scents', 'scolds', 'scoped', 'scopes', 'scorns', 'scours', 'scrape', 'sevens',
+  'shames', 'shared', 'sharer', 'shares', 'shaved', 'shaver', 'shaves', 'shield', 'shifts', 'shined', 'shiner', 'shines',
+];
+
+const V2_SIX_E_WORDS = [
+  'shores', 'shouts', 'shunts', 'sights', 'singed', 'singer', 'singes', 'slated', 'slates', 'slaved', 'slaves', 'sleeps',
+  'sliced', 'slices', 'slides', 'slight', 'slings', 'sloped', 'slopes', 'sloths', 'slumps', 'smarts', 'smears', 'snails',
+  'snorts', 'sorest', 'sparks', 'spawns', 'spears', 'speeds', 'spends', 'spikes', 'spills', 'spined', 'spinel', 'spited',
+  'spites', 'splits', 'spoils', 'spools', 'spoons', 'spored', 'spores', 'sports', 'sprigs', 'spring', 'stable', 'staged',
+  'stages', 'stairs', 'staler', 'stales', 'stalls', 'starer', 'stares', 'starts', 'steals', 'steams', 'steeds', 'steels',
+];
+
+const V2_SIX_F_WORDS = [
+  'sticks', 'stilts', 'stings', 'stoops', 'stores', 'storks', 'stouts', 'strain', 'strand', 'string', 'stripe', 'strips',
+  'stumps', 'stunts', 'surest', 'surges', 'swarms', 'sweats', 'sweeps', 'swines', 'swings', 'switch', 'swords', 'tamers',
+  'tapers', 'taunts', 'teased', 'teases', 'thinks', 'thorns', 'thrown', 'throws', 'thrust', 'thumps', 'toners', 'towers',
+  'trains', 'tramps', 'trends', 'tricks', 'troops', 'trouts', 'truest', 'trumps', 'trusts', 'tuners', 'twined', 'twines',
+  'twists', 'united', 'unites', 'usages', 'vaunts', 'verses', 'wavers', 'weaver', 'whaler', 'whales', 'wheels', 'whelps',
+];
+
+const V2_SIX_G_WORDS = [
+  'whined', 'whines', 'wields', 'wisest', 'wishes', 'worlds', 'writer', 'writes',
+];
+
+const V2_SEVEN_PLUS_WORDS = [
+  'amblers', 'anglers', 'arouses', 'blouses', 'careers', 'cartels', 'carters', 'carvers', 'cleaved', 'cleaves', 'costars', 'courses',
+  'created', 'creates', 'crudest', 'cruised', 'cruiser', 'cruises', 'curated', 'curates', 'dancers', 'drivers', 'framers', 'friends',
+  'groused', 'grouses', 'hearths', 'pirated', 'pirates', 'planers', 'pruners', 'rambler', 'rambles', 'routers', 'scraped', 'scrapes',
+  'sharers', 'shavers', 'shields', 'shiners', 'singers', 'spinels', 'springs', 'stables', 'stalest', 'starers', 'strains', 'strands',
+  'strings', 'striped', 'stripes', 'thrusts', 'weavers', 'whalers', 'writers', 'cruisers', 'ramblers',
+];
+
+const V2_TWO_WORDS = [
+  'ag', 'al', 'ar', 'ba', 'bo', 'da', 'de', 'ea', 'et', 'fa', 'gi', 'mo', 'ok', 'pe', 'ur',
+];
+
 const ALL_WORD_LISTS = [
   TWO_LETTER_WORDS,
   THREE_LETTER_WORDS,
@@ -381,6 +683,45 @@ const ALL_WORD_LISTS = [
   EIGHT_PLUS_WORDS,
   FOUR_LETTER_BASE_WORDS,
   CHAIN_WORDS,
+  V2_THREE_A_WORDS,
+  V2_THREE_B_WORDS,
+  V2_THREE_C_WORDS,
+  V2_FOUR_A_WORDS,
+  V2_FOUR_B_WORDS,
+  V2_FOUR_C_WORDS,
+  V2_FOUR_D_WORDS,
+  V2_FOUR_E_WORDS,
+  V2_FOUR_F_WORDS,
+  V2_FOUR_G_WORDS,
+  V2_FOUR_H_WORDS,
+  V2_FOUR_I_WORDS,
+  V2_FOUR_J_WORDS,
+  V2_FOUR_K_WORDS,
+  V2_FIVE_A_WORDS,
+  V2_FIVE_B_WORDS,
+  V2_FIVE_C_WORDS,
+  V2_FIVE_D_WORDS,
+  V2_FIVE_E_WORDS,
+  V2_FIVE_F_WORDS,
+  V2_FIVE_G_WORDS,
+  V2_FIVE_H_WORDS,
+  V2_FIVE_I_WORDS,
+  V2_FIVE_J_WORDS,
+  V2_FIVE_K_WORDS,
+  V2_FIVE_L_WORDS,
+  V2_FIVE_M_WORDS,
+  V2_FIVE_N_WORDS,
+  V2_FIVE_O_WORDS,
+  V2_FIVE_P_WORDS,
+  V2_SIX_A_WORDS,
+  V2_SIX_B_WORDS,
+  V2_SIX_C_WORDS,
+  V2_SIX_D_WORDS,
+  V2_SIX_E_WORDS,
+  V2_SIX_F_WORDS,
+  V2_SIX_G_WORDS,
+  V2_SEVEN_PLUS_WORDS,
+  V2_TWO_WORDS,
 ];
 
 export const WORDS = new Set(
@@ -388,9 +729,15 @@ export const WORDS = new Set(
 );
 
 export const SEEDS_BY_LEVEL = {
-  1: ['AT', 'IN', 'ON', 'AN', 'IT', 'OR', 'UP', 'US', 'GO', 'DO', 'SO', 'ME', 'WE', 'AS', 'OX', 'AX', 'BE'],
-  2: ['CAT', 'CAR', 'ART', 'OUT', 'PIN', 'PINE', 'CARE', 'CART', 'PANT', 'PART'],
-  3: ['CART', 'CARE', 'PINE', 'PAIN', 'COAT', 'COST', 'SCAN', 'STAR', 'SPIN', 'OUT'],
+  1: [
+    'AT', 'IN', 'ON', 'AN', 'IT', 'OR', 'UP', 'US', 'DO', 'SO', 'ME', 'AS', 'BE', 'AM',
+    'ED', 'HE', 'RE', 'PI', 'LA', 'TA', 'AD', 'AG', 'AI', 'AL', 'AR', 'BA', 'BO', 'DA',
+    'DE', 'EA', 'EL', 'EM', 'EN', 'ER', 'ET', 'FA', 'GI', 'HA', 'HI', 'HO', 'ID', 'IS',
+    'LI', 'LO', 'MA', 'MO', 'NE', 'NO', 'OD', 'OK', 'OP', 'OS', 'OW', 'PA', 'PE', 'PO',
+    'SI', 'TI', 'UR',
+  ],
+  2: ['CAT', 'CAR', 'ART', 'OUT', 'PIN', 'PINE', 'CARE', 'CART', 'PANT', 'PLANE', 'SEE'],
+  3: ['CART', 'CARE', 'PINE', 'PAIN', 'PLANE', 'SPINE', 'STAR', 'SPIN', 'OUT', 'COST'],
 };
 
 export function isWord(word) {
