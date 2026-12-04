@@ -30,6 +30,7 @@ body {
 }
 
 .masthead { text-align: center; margin-bottom: 18px; }
+.logo-mark { width: 52px; height: 52px; vertical-align: -8px; }
 .masthead h1 {
   margin: 0;
   font-size: 64px;
@@ -237,6 +238,15 @@ button.armed { background: var(--gold); border-color: var(--gold-dark); }
   margin: 14px 0;
 }
 .harvest-banner h3 { margin: 0 0 6px; font-size: 30px; }
+.harvest-banner h3::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 26px;
+  margin-right: 8px;
+  vertical-align: -4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M24 42 V26' stroke='%233e9b4f' stroke-width='4' stroke-linecap='round' fill='none'/%3E%3Cpath d='M24 26 C24 16 18 10 8 10 C8 20 14 26 24 26 Z' fill='%233e9b4f'/%3E%3Cpath d='M24 22 C24 12 30 6 40 6 C40 16 34 22 24 22 Z' fill='%2357b368'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .harvest-banner p { font-size: 19px; margin: 0 0 12px; }
 .pause-banner {
   text-align: center;
